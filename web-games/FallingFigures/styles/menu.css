@@ -1,0 +1,161 @@
+.menu-main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(400px, 90%);
+    height: min(600px, 90%);
+
+    background-color: #ffffff5b;
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+
+    border: 2px solid #ffffff93;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 15px;
+    gap: 15px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s linear;
+}
+
+.menu-main.selected {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-title {
+    text-align: center;
+    text-shadow: 0px 0px 2px #000000;
+}
+
+.menu-subtitle {
+    font-size: 25px;
+    text-align: left;
+    text-shadow: 0px 0px 2px #000000;
+}
+
+.menu-hor-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.menu-hor-cen-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-selecter-item {
+    background-color: #999999;
+    border: 2px solid #3b3b3b93;
+    border-radius: 5px;
+    height: 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    cursor: pointer;
+    text-shadow: 0px 0px 2px #000000;
+
+    transition: background-color 0.15s linear, color 0.15s linear, text-shadow 0.15s linear;
+}
+
+.menu-selecter-item.selected {
+    text-shadow: 0px 0px 2px #707070;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.menu-filler {
+    flex: 1;
+}
+
+.menu-any-button {
+    color: #000000;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 5px;
+    border-radius: 15px;
+
+    cursor: pointer;
+    font-size: 25px;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-any-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
+}
+
+.menu-main-button {
+    color: #000000;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 10px;
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-main-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
+}
+
+.menu-reset-button {
+    color: #000000;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    padding: 2px;
+    border-radius: 5px;
+
+    width: 40px;
+    height: 40px;
+
+    cursor: pointer;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.menu-reset-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
+}

@@ -1,0 +1,59 @@
+*, *::after, *::before {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+
+    user-select: none;
+    touch-action: none;
+}
+
+@font-face {
+    font-family: "Sevenish";
+    src: url("../fonts/Sevenish/Sevenish.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    
+    overflow: hidden !important;
+    overscroll-behavior: none;
+
+    font-size: 30px;
+    font-family: "Sevenish";
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: #000000;
+    position: relative;
+    color: #ffffff;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s linear;
+
+    z-index: -1;
+}
+
+.background-en {
+    opacity: 1;
+}
+
+.background-low {
+    z-index: -2;
+}

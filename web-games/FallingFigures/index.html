@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falling Figures</title>
+
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <link rel="stylesheet" href="styles/slider.css">
+    <link rel="stylesheet" href="styles/scroll.css">
+    <link rel="stylesheet" href="developer_photo/developer_photo.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- <script type="module" src="developer_photo/developer_photo.js"></script> -->
+    
+
+    <div class="menu-main selected" id="scene-main">
+        <div class="menu-title">
+            Falling Figures
+        </div>
+
+        <div class="menu-subtitle">
+            Select background
+        </div>
+
+        <div class="menu-hor-box" id="selecter-background">
+        </div>
+
+        <div class="menu-subtitle">
+            Select music
+        </div>
+
+        <div class="menu-hor-box" id="selecter-music">
+        </div>
+
+        <div class="menu-filler">
+        </div>
+
+        <div class="menu-hor-box">
+            <div class="menu-any-button menu-filler" id="goto-settings">
+                Settings
+            </div>
+        </div>
+
+        <div class="menu-main-button" id="start-game">
+            Start game
+        </div>
+    </div>
+
+    <div class="menu-main" id="scene-settings">
+        <div class="menu-title">
+            Settings
+        </div>
+
+        <div class="menu-subtitle">
+            Master volume
+        </div>
+        <div class="menu-hor-cen-box">
+            <input id="volume-master" class="menu-filler" type="range" min="0" max="1" value="0" step="0.01">
+            <div class="menu-reset-button" id="volume-master-reset">↩</div>
+        </div>
+
+        <div class="menu-subtitle">
+            Music volume
+        </div>
+        <div class="menu-hor-cen-box">
+            <input id="volume-music" class="menu-filler" type="range" min="0" max="1" value="0" step="0.01">
+            <div class="menu-reset-button" id="volume-music-reset">↩</div>
+        </div>
+
+        <div class="menu-subtitle">
+            Effects volume
+        </div>
+        <div class="menu-hor-cen-box">
+            <input id="volume-effects" class="menu-filler" type="range" min="0" max="1" value="0" step="0.01">
+            <div class="menu-reset-button" id="volume-effects-reset">↩</div>
+        </div>
+
+        <div class="menu-filler">
+        </div>
+
+        <div class="menu-hor-box">
+            <div class="menu-any-button menu-filler" id="reset-settings">
+                Reset
+            </div>
+        </div>
+
+        <div class="menu-main-button" id="settings-done">
+            Done
+        </div>
+    </div>
+
+    <div class="game-main" id="scene-game">
+        <div class="game-zone-visual">
+            <div class="game-zone" id="game-zone">
+
+            </div>
+        </div>
+
+        <div class="game-control-pad" id="game-control-pad">
+            <div class="game-control-pad-half game-control-pad-half-9x9">
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-button">↑</div>
+                <div class="game-control-pad-empty"></div>
+
+                <div class="game-control-pad-button">←</div>
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-button">→</div>
+
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-button">↓</div>
+                <div class="game-control-pad-empty"></div>
+            </div>
+            
+            <div class="game-control-pad-half game-control-pad-half-9x9">
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-empty"></div>
+
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-button">↩</div>
+
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-empty"></div>
+                <div class="game-control-pad-empty"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="Main.js"></script>
+    <script type="module" src="Settings.js"></script>
+</body>
+</html>
