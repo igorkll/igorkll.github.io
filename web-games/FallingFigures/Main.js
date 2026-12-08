@@ -124,5 +124,13 @@ document.addEventListener("click", () => {
 });
 
 document.getElementById("start-game").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    }
+    
     Game.start();
+});
+
+document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
 });

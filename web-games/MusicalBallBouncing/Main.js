@@ -91,6 +91,10 @@ document.body.addEventListener("click", (e) => {
 
 window.addEventListener("resize", resize);
 
+document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+});
+
 let firstFrame = true;
 
 function animate() {
