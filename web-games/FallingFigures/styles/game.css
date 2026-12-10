@@ -34,6 +34,62 @@
     padding: 15px;
 }
 
+.game-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+
+    background-color: #ffffff2a;
+    backdrop-filter: blur(3px);
+    border-radius: 10px;
+    border: 2px solid #ffffff93;
+    padding: 3px;
+
+    height: 5vh;
+}
+
+.game-bar-text {
+    font-size: 3vh;
+    color: #ffffff;
+    text-shadow: 0px 0px 2px #000000;
+
+    flex: 1;
+    
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-bar-button {
+    font-size: 2vh;
+    color: #ffffff;
+    text-shadow: 0px 0px 2px #000000;
+    
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #000000;
+    text-shadow: 0px 0px 2px #9a9a9a;
+
+    background-color: #ffffff;
+    border: 2px solid #3b3b3b93;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: background-color 0.1s linear, color 0.1s linear;
+
+    aspect-ratio: 1 / 1;
+}
+
+.game-bar-button:active {
+    color: #3e3e3e;
+    background-color: #919191;
+}
+
 .game-zone {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
@@ -46,14 +102,14 @@
 }
 
 .game-block {
-    background-color: #ffffff59;
+    background-color: #ffffff53;
     border-radius: 0.5vh;
     border: 0.2vh solid #2e2e2e93;
     position: relative;
 }
 
 .game-block-used {
-    box-shadow: 0px 0px 0.3vh rgba(16, 16, 16, 0.712);
+    box-shadow: 0px 0px 0.7vh rgba(0, 0, 0, 0.846);
 }
 
 .game-block-used::after {
@@ -98,8 +154,8 @@
 }
 
 .game-control-pad-half {
-    padding: 5px;
-    flex: 1;
+    flex: 0 0 auto;       /* не расти, не сжиматься, базовая ширина — контент */
+    aspect-ratio: 1 / 1;  /* квадрат: ширина = высоте */
 }
 
 .game-control-pad-half-9x9 {

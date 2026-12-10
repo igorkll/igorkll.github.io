@@ -246,24 +246,31 @@ export function start(default_period=1000, period_level_div=1.05) {
     };
 
     reselect_figure();
+    print_game_array();
 
     let current_period = default_period;
     let timerId = null;
 
     let timer_cb;
     const change_timer_period = (new_period) => {
-        clearInterval(timerId);
+        if (timerId) clearInterval(timerId);
         timerId = setInterval(timer_cb, new_period);
+    };
+
+    const timer_restart = () => {
+        if (Game.game_buttons.down) {
+            change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
+            return true;
+        } else {
+            change_timer_period(current_period);
+        }
+        return false;
     };
 
     const div_timer_period = () => {
         current_period = current_period / period_level_div;
         if (current_period < Consts.MIN_GAME_TIMER_PERIOD) current_period = Consts.MIN_GAME_TIMER_PERIOD;
-        if (Game.game_buttons.down) {
-            change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
-        } else {
-            change_timer_period(current_period);
-        }
+        timer_restart();
     };
 
     timer_cb = () => {
@@ -289,21 +296,34 @@ export function start(default_period=1000, period_level_div=1.05) {
     let first_right_press_ms = -1;
     return {
         close: () => {
-            clearInterval(timerId);
+            if (!current_game) return;
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
             current_game = null;
         },
+        pause: () => {
+            if (!current_game) return;
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        },
+        unpause: () => {
+            if (!current_game) return;
+            if (!timerId) {
+                timer_restart();
+            }
+        },
         control_update: () => {
+            if (!current_game) return;
             if (!old_game_buttons) old_game_buttons = {...Game.game_buttons};
 
             const uptime_ms = performance.now();
 
             if (Game.game_buttons.down != old_game_buttons.down) {
-                if (Game.game_buttons.down) {
-                    change_timer_period(current_period / Consts.SPEED_UP_GAME_BOOST);
-                    timer_cb();
-                } else {
-                    change_timer_period(current_period);
-                }
+                if (timer_restart()) timer_cb();
             }
 
             if (!Game.game_buttons.left) {
