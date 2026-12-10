@@ -19,7 +19,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
-    <!-- <script type="module" src="developer_photo/developer_photo.js"></script> -->
+    <script type="module" src="developer_photo/developer_photo.js"></script>
     
 
     <div class="menu-main selected" id="scene-main">
@@ -108,15 +108,15 @@
         <div class="game-control-pad" id="game-control-pad">
             <div class="game-control-pad-half game-control-pad-half-9x9">
                 <div class="game-control-pad-empty"></div>
-                <div class="game-control-pad-button">↑</div>
+                <div class="game-control-pad-button" id="gui-key-up">↑</div>
                 <div class="game-control-pad-empty"></div>
 
-                <div class="game-control-pad-button">←</div>
+                <div class="game-control-pad-button" id="gui-key-left">←</div>
                 <div class="game-control-pad-empty"></div>
-                <div class="game-control-pad-button">→</div>
+                <div class="game-control-pad-button" id="gui-key-right">→</div>
 
                 <div class="game-control-pad-empty"></div>
-                <div class="game-control-pad-button">↓</div>
+                <div class="game-control-pad-button" id="gui-key-down">↓</div>
                 <div class="game-control-pad-empty"></div>
             </div>
             
@@ -127,12 +127,45 @@
 
                 <div class="game-control-pad-empty"></div>
                 <div class="game-control-pad-empty"></div>
-                <div class="game-control-pad-button">↩</div>
+                <div class="game-control-pad-button" id="gui-key-action1">↩</div>
 
                 <div class="game-control-pad-empty"></div>
                 <div class="game-control-pad-empty"></div>
                 <div class="game-control-pad-empty"></div>
             </div>
+        </div>
+    </div>
+
+    <div class="game-modal-bg" id="game-modal-bg">
+    </div>
+
+    <div class="menu-main game-modal" id="game-over">
+        <div class="menu-title">
+            GAMEOVER
+        </div>
+
+        <div class="menu-filler">
+            <div class="big-letter score-show">
+            </div>
+        </div>
+
+        <div class="menu-main-button" id="gameover-goto-menu">
+            Go to menu
+        </div>
+    </div>
+
+    <div class="menu-main game-modal" id="game-pause">
+        <div class="menu-title">
+            PAUSED
+        </div>
+
+        <div class="menu-filler">
+            <div class="big-letter score-show">
+            </div>
+        </div>
+
+        <div class="menu-main-button" id="pause-continue">
+            Continue
         </div>
     </div>
 

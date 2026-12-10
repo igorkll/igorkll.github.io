@@ -29,12 +29,12 @@ function stopGame() {
 
 export function getMusicVolume() {
     const storageData = Utils.getStorage();
-    return (storageData.master_volume ?? Consts.DEFAULT_MASTER_VOLUME) * (storageData.music_volume ?? Consts.DEFAULT_MUSIC_VOLUME);
+    return Utils.volumeNormalize((storageData.master_volume ?? Consts.DEFAULT_MASTER_VOLUME) * (storageData.music_volume ?? Consts.DEFAULT_MUSIC_VOLUME));
 }
 
 export function getEffectsVolume() {
     const storageData = Utils.getStorage();
-    return (storageData.master_volume ?? Consts.DEFAULT_MASTER_VOLUME) * (storageData.effects_volume ?? Consts.DEFAULT_EFFECTS_VOLUME);
+    return Utils.volumeNormalize((storageData.master_volume ?? Consts.DEFAULT_MASTER_VOLUME) * (storageData.effects_volume ?? Consts.DEFAULT_EFFECTS_VOLUME));
 }
 
 function startGame(musicItem) {

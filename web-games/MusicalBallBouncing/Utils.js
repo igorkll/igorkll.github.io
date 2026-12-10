@@ -49,3 +49,7 @@ export function setStorage(storageData) {
 export function getStorage() {
     return JSON.parse(localStorage.getItem("settings")) ?? {};
 }
+
+export function volumeNormalize(volume) {
+    return Math.pow(volume, 2);
+}

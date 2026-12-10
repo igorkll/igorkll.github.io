@@ -38,7 +38,7 @@
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     grid-template-rows: repeat(1, 1fr);
-    gap: 3px;
+    gap: 0.2vh;
     flex: 1;
     justify-content: start;
     align-content: start;
@@ -46,9 +46,28 @@
 }
 
 .game-block {
-    background-color: #ffffff95;
-    border-radius: 5px;
-    border: 1px solid #8a8a8a93;
+    background-color: #ffffff59;
+    border-radius: 0.5vh;
+    border: 0.2vh solid #2e2e2e93;
+    position: relative;
+}
+
+.game-block-used {
+    box-shadow: 0px 0px 0.3vh rgba(16, 16, 16, 0.712);
+}
+
+.game-block-used::after {
+    content: '';
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 80%;
+    transform: translate(-50%, -50%);
+
+    background-color: #34343458;
+    border-radius: 0.25vh;
 }
 
 .game-main.selected {
@@ -96,7 +115,6 @@
 
 .game-control-pad-button {
     color: #000000;
-    text-align: center;
     text-shadow: 0px 0px 2px #9a9a9a;
 
     background-color: #ffffff;
@@ -105,12 +123,51 @@
     border-radius: 15px;
 
     cursor: pointer;
-    font-size: 25px;
+    font-size: 3.5vh;
+
+    min-width: 0;
+    min-height: 0;
 
     transition: background-color 0.1s linear, color 0.1s linear;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .game-control-pad-button:active {
     color: #3e3e3e;
     background-color: #919191;
+}
+
+.game-modal {
+    width: min(400px, 85%);
+    height: min(300px, 85%);
+    z-index: 5;
+}
+
+.game-modal.selected {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.game-modal-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: #0000005f;
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s linear;
+}
+
+.game-modal-bg.selected {
+    opacity: 1;
+    pointer-events: auto;
 }

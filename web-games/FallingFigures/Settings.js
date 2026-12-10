@@ -1,13 +1,15 @@
 import * as Main from './Main.js';
 import * as Storage from './Storage.js';
 import * as Consts from './Consts.js';
+import * as Utils from './Utils.js';
+import * as Effects from './Effects.js';
 
-export function calcMusicVolume(storage) {
-    return (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.music_volume ?? Consts.DEF_MUSIC_VOLUME);
+export function calcMusicVolume(storage, user_volume=1) {
+    return Utils.volumeNormalize(user_volume * (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.music_volume ?? Consts.DEF_MUSIC_VOLUME));
 }
 
-export function calcEffectsVolume(storage) {
-    return (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.effects_volume ?? Consts.DEF_EFFECTS_VOLUME);
+export function calcEffectsVolume(storage, user_volume=1) {
+    return Utils.volumeNormalize(user_volume * (storage.master_volume ?? Consts.DEF_MASTER_VOLUME) * (storage.effects_volume ?? Consts.DEF_EFFECTS_VOLUME));
 }
 
 function bindSliderToSetting(id, localResetButton, setting, defkey, callback=null) {

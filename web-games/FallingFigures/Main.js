@@ -1,9 +1,12 @@
 import * as BackgroundList from './backgrounds/BackgroundList.js';
 import * as MusicList from './music/MusicList.js';
+import * as SoundsList from './sounds/SoundsList.js';
 import * as Consts from './Consts.js';
 import * as Game from './Game.js';
 import * as Storage from './Storage.js';
 import * as Settings from './Settings.js';
+import * as Utils from './Utils.js';
+import * as Effects from './Effects.js';
 
 export function selectBackground(path, instantly=false) {
     const old_backgrounds = document.querySelectorAll(".background");
@@ -72,6 +75,8 @@ export function selectScene(id) {
 
 // --------------------------------------------
 
+Effects.preloadSounds(SoundsList.list);
+
 const selecterBackground = document.getElementById("selecter-background");
 const selecterMusic = document.getElementById("selecter-music");
 
@@ -103,16 +108,16 @@ audio.loop = true;
 
 let musicStarted = false;
 
+export function setMusicVolume(volume) {
+    audio.volume = volume;
+}
+
 export function selectMusic(path) {
     musicStarted = true;
     audio.src = path;
-    audio.volume = Settings.calcMusicVolume(Storage.getStorage());
+    setMusicVolume(Settings.calcMusicVolume(Storage.getStorage()));
     audio.load();
     audio.play();
-}
-
-export function setMusicVolume(volume) {
-    audio.volume = volume;
 }
 
 selectBackground(BackgroundList.list[default_selected_background].url, true);
